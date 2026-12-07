@@ -202,10 +202,46 @@
       background: linear-gradient(145deg, rgba(18, 22, 32, 0.92), rgba(10, 12, 18, 0.95));
       border: 1px solid var(--border-bright);
       border-radius: 16px;
-      padding: 40px 36px;
+      padding: 36px 36px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 980px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+    .hero-content { min-width: 0; }
+    .hero-media {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 90, 31, 0.45);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.75), 0 0 24px rgba(255, 90, 31, 0.18);
+      background: #0a0c12;
+      aspect-ratio: 16 / 9;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .hero-media:hover img {
+      transform: scale(1.04);
+    }
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05) 55%, rgba(7,8,12,0.55) 100%);
+      pointer-events: none;
     }
     .hero-panel::before {
       content: '';
@@ -560,7 +596,7 @@
           <span id="ui-update-label">Updated: </span>
           <strong class="cyan">12/07/2026</strong>
         </div>
-        <a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer" class="meta-badge" title="NiktoBlox Roblox Profile">
+        <a href="https://www.roblox.com/users/78259680" target="_blank" rel="noopener noreferrer" class="meta-badge" title="NiktoBlox Roblox Profile">
           <span>🎖️</span>
           <span id="ui-author-label">Author: </span>
           <strong class="accent">NiktoBlox</strong>
@@ -584,19 +620,23 @@
   <main class="main-wrap">
     <!-- Hero Command Banner -->
     <section class="hero-panel">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span id="ui-status-pill">SYSTEM ONLINE // ADVANCED WIKI HUB</span>
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="ui-status-pill">SYSTEM ONLINE // ADVANCED WIKI HUB</span>
+        </div>
+        <h2 class="hero-title"><span>Better CQB HELL</span> | Advanced Wiki</h2>
+        <p class="hero-desc" id="ui-hero-desc">
+          Welcome to the next-generation tactical knowledge hub for ROBLOX: CQB HELL. Access high-precision weapon ballistics, interactive head-to-head comparisons, official specialty ammo mechanics, and upcoming operational intelligence modules.
+        </p>
+        <div class="hero-telemetry">
+          <div class="tele-chip">🔫 <strong id="ui-t1">139 Weapons</strong> <span id="ui-t1-sub">Live Wiki Synced</span></div>
+          <div class="tele-chip">💥 <strong id="ui-t2">10 Ammo Types</strong> <span id="ui-t2-sub">Ballistics Matrix</span></div>
+          <div class="tele-chip">🔧 <strong id="ui-t3">59 Attachments</strong> <span id="ui-t3-sub">Official Inventory</span></div>
+        </div>
       </div>
-      <h2 class="hero-title"><span>Better CQB HELL</span> | Advanced Wiki</h2>
-      <p class="hero-desc" id="ui-hero-desc">
-        Welcome to the next-generation tactical knowledge hub for ROBLOX: CQB HELL. Access high-precision weapon ballistics, interactive head-to-head comparisons, official specialty ammo mechanics, and upcoming operational intelligence modules.
-      </p>
-      <div class="hero-telemetry">
-        <div class="tele-chip">🔫 <strong id="ui-t1">139 Weapons</strong> <span id="ui-t1-sub">Live Wiki Synced</span></div>
-        <div class="tele-chip">💥 <strong id="ui-t2">10 Ammo Types</strong> <span id="ui-t2-sub">Ballistics Matrix</span></div>
-        <div class="tele-chip">🔧 <strong id="ui-t3">57 Attachments</strong> <span id="ui-t3-sub">Official Inventory</span></div>
-        <div class="tele-chip">🌐 <strong id="ui-t4">EN / 繁中 / 简中</strong> <span id="ui-t4-sub">Tri-Lingual</span></div>
+      <div class="hero-media">
+        <img src="images/hero-cqb.jpg" alt="CQB HELL Tactical Breaching">
       </div>
     </section>
 
@@ -673,7 +713,7 @@
       <div>Better CQB HELL | Advanced Wiki</div>
       <div>
         <span id="ui-footer-author">Author: </span>
-        <a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer">NiktoBlox</a>
+        <a href="https://www.roblox.com/users/78259680" target="_blank" rel="noopener noreferrer">NiktoBlox</a>
       </div>
       <div class="footer-stats-row">
         <div class="footer-stat-badge">
@@ -700,7 +740,7 @@
         heroDesc: "Welcome to the next-generation tactical knowledge hub for ROBLOX: CQB HELL. Access high-precision weapon ballistics, interactive head-to-head comparisons, official specialty ammo mechanics, and upcoming operational intelligence modules.",
         t1: "139 Weapons", t1Sub: "Live Wiki Synced",
         t2: "10 Ammo Types", t2Sub: "Ballistics Matrix",
-        t3: "57 Attachments", t3Sub: "Official Inventory",
+        t3: "59 Attachments", t3Sub: "Official Inventory",
         t4: "EN / 繁中 / 简中", t4Sub: "Tri-Lingual",
         menuHeading: "COMMAND MENU // MODULES",
         menuTag: "SELECT A MODULE TO DEPLOY",
@@ -728,7 +768,7 @@
         heroDesc: "歡迎來到 ROBLOX《CQB HELL》次世代進階百科主站。一站式整合高精度武器彈道圖鑑、自由跨系列雙武器對比、官方特種彈藥與配件資料庫，以及陸續擴充中的各項戰場情報模組。",
         t1: "139 把武器", t1Sub: "同步官方 Wiki",
         t2: "10 種彈藥", t2Sub: "完整傷害矩陣",
-        t3: "57 項配件", t3Sub: "官方全清冊",
+        t3: "59 項配件", t3Sub: "官方全清冊",
         t4: "EN / 繁中 / 简中", t4Sub: "三語即時切換",
         menuHeading: "功能菜單 // 戰術模組選單",
         menuTag: "選擇要進入的百科模組",
@@ -756,7 +796,7 @@
         heroDesc: "欢迎来到 ROBLOX《CQB HELL》次世代进阶百科主站。一站式整合高精度武器弹道图鉴、自由跨系列双武器对比、官方特种弹药与配件数据库，以及陆续扩充中的各项战场情报模组。",
         t1: "139 把武器", t1Sub: "同步官方 Wiki",
         t2: "10 种弹药", t2Sub: "完整伤害矩阵",
-        t3: "57 项配件", t3Sub: "官方全清册",
+        t3: "59 项配件", t3Sub: "官方全清册",
         t4: "EN / 繁中 / 简中", t4Sub: "三语即时切换",
         menuHeading: "功能菜单 // 战术模组选单",
         menuTag: "选择要进入的百科模组",
@@ -784,7 +824,7 @@
         heroDesc: "ROBLOX『CQB HELL』次世代タクティカル百科へようこそ。全139丁の武器弾道データ、2武器フリー比較、公式特殊弾薬＆アタッチメント図鑑にアクセスできます。",
         t1: "139 丁の武器", t1Sub: "公式Wiki同期済",
         t2: "10 種の弾薬", t2Sub: "ダメージマトリクス",
-        t3: "57 種のアタッチメント", t3Sub: "公式一覧",
+        t3: "59 種のアタッチメント", t3Sub: "公式一覧",
         t4: "7 言語対応", t4Sub: "多言語切替",
         menuHeading: "コマンドメニュー // モジュール",
         menuTag: "アクセスするモジュールを選択",
@@ -812,7 +852,7 @@
         heroDesc: "ROBLOX 《CQB HELL》 차세대 전술 위키 허브에 오신 것을 환영합니다. 139정 무기 탄도 데이터, 2무기 자유 비교, 공식 특수 탄약 및 부착물 데이터베이스를 한눈에 확인하세요.",
         t1: "139정 무기", t1Sub: "공식 위키 동기화",
         t2: "10종 탄약", t2Sub: "데미지 매트릭스",
-        t3: "57종 부착물", t3Sub: "공식 인벤토리",
+        t3: "59종 부착물", t3Sub: "공식 인벤토리",
         t4: "7개 언어 지원", t4Sub: "다국어 지원",
         menuHeading: "명령 메뉴 // 전술 모듈",
         menuTag: "이동할 모듈을 선택하세요",
@@ -840,7 +880,7 @@
         heroDesc: "Добро пожаловать в продвинутую базу знаний ROBLOX: CQB HELL. Точная баллистика 139 видов оружия, свободное сравнение 1 на 1 и официальный справочник патронов и обвесов.",
         t1: "139 видов оружия", t1Sub: "Синхр. с Вики",
         t2: "10 типов патронов", t2Sub: "Матрица урона",
-        t3: "57 обвесов", t3Sub: "Оф. каталог",
+        t3: "59 обвесов", t3Sub: "Оф. каталог",
         t4: "7 языков", t4Sub: "Мультиязычность",
         menuHeading: "ГЛАВНОЕ МЕНЮ // МОДУЛИ",
         menuTag: "ВЫБЕРИТЕ МОДУЛЬ",
@@ -868,7 +908,7 @@
         heroDesc: "ยินดีต้อนรับสู่ศูนย์ข้อมูลขั้นสูงของ ROBLOX: CQB HELL รวมข้อมูลอาวุธทั้ง 139 กระบอก ระบบเปรียบเทียบอาวุธแบบตัวต่อตัว และคู่มือกระสุนกับของแต่งอย่างเป็นทางการ",
         t1: "อาวุธ 139 กระบอก", t1Sub: "ซิงค์วิกิทางการ",
         t2: "กระสุน 10 ชนิด", t2Sub: "ตารางดาเมจครบ",
-        t3: "ของแต่ง 57 ชิ้น", t3Sub: "รายการทางการ",
+        t3: "ของแต่ง 59 ชิ้น", t3Sub: "รายการทางการ",
         t4: "รองรับ 7 ภาษา", t4Sub: "เปลี่ยนภาษาได้ทันที",
         menuHeading: "เมนูหลัก // โมดูลข้อมูล",
         menuTag: "เลือกโมดูลที่ต้องการเข้าใช้งาน",
