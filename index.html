@@ -149,31 +149,40 @@
       box-shadow: 0 0 12px rgba(255, 90, 31, 0.25);
     }
 
-    .lang-switcher {
-      display: flex;
+    .lang-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-select {
       background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px;
-      gap: 3px;
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 4px;
+      padding: 6px 28px 6px 11px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .lang-btn:hover { color: #fff; }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #000;
-      font-weight: 700;
+    .lang-select:hover, .lang-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(255, 90, 31, 0.22);
+    }
+    .lang-select option {
+      background: #10141f;
+      color: #edf1f7;
+    }
+    .lang-select-arrow {
+      position: absolute;
+      right: 9px;
+      pointer-events: none;
+      font-size: 10px;
+      color: var(--accent);
     }
 
     /* ================= MAIN CONTENT ================= */
@@ -556,10 +565,17 @@
           <span id="ui-author-label">Author: </span>
           <strong class="accent">NiktoBlox</strong>
         </a>
-        <div class="lang-switcher">
-          <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-          <button class="lang-btn" data-lang="tc" onclick="setLanguage('tc')">繁中</button>
-          <button class="lang-btn" data-lang="sc" onclick="setLanguage('sc')">简中</button>
+        <div class="lang-select-wrap">
+          <select class="lang-select" id="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+            <option value="en">🇺🇸 English</option>
+            <option value="tc">🇹🇼 繁體中文</option>
+            <option value="sc">🇨🇳 简体中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="th">🇹🇭 ภาษาไทย</option>
+          </select>
+          <span class="lang-select-arrow">▾</span>
         </div>
       </div>
     </div>
@@ -759,15 +775,129 @@
         globalVisits: "全站总访问次数：",
         userVisits: "您的访问次数：",
         userUnit: " 次"
+      },
+      ja: {
+        headerSub: "次世代タクティカル情報ポータル",
+        updateLabel: "更新日：",
+        authorLabel: "制作者：",
+        statusPill: "システム稼働中 // アドバンスドWikiハブ",
+        heroDesc: "ROBLOX『CQB HELL』次世代タクティカル百科へようこそ。全139丁の武器弾道データ、2武器フリー比較、公式特殊弾薬＆アタッチメント図鑑にアクセスできます。",
+        t1: "139 丁の武器", t1Sub: "公式Wiki同期済",
+        t2: "10 種の弾薬", t2Sub: "ダメージマトリクス",
+        t3: "57 種のアタッチメント", t3Sub: "公式一覧",
+        t4: "7 言語対応", t4Sub: "多言語切替",
+        menuHeading: "コマンドメニュー // モジュール",
+        menuTag: "アクセスするモジュールを選択",
+        m1Status: "● 公開中",
+        m1Title: "Armory（武器図鑑）",
+        m1Sub: "武器図鑑 & 2武器フリー比較システム",
+        m1Desc: "全139丁のメイン・サブ・特殊武器を収録。正確なダメージ表、実銃モデル、軍需契約フィルター、弾薬＆アタッチメントラボ、ビジュアル2武器比較を搭載。",
+        m1Chips: ["📊 139 丁の武器", "⚖️ 2武器フリー比較", "💥 弾薬＆パーツ図鑑", "🔗 公式Wikiリンク"],
+        m1Cta: "⚡ Armory に入る",
+        m2Status: "◌ 近日公開",
+        m2Title: "近日公開 (Coming Soon)",
+        m2Sub: "新モジュール開発中",
+        m2Desc: "マップ攻略、ボス＆NPC、ミッション、クラス、戦術装備などの新モジュールを順次追加予定です。",
+        m2Chips: ["🗺️ マップ情報", "💀 ボス & NPC", "🎒 戦術装備", "📋 ミッション"],
+        m2Cta: "🔒 近日公開",
+        globalVisits: "累計アクセス数：",
+        userVisits: "あなたの訪問回数：",
+        userUnit: " 回"
+      },
+      ko: {
+        headerSub: "차세대 전술 정보 메인 포털",
+        updateLabel: "업데이트: ",
+        authorLabel: "제작자: ",
+        statusPill: "시스템 온라인 // 어드밴스드 위키 허브",
+        heroDesc: "ROBLOX 《CQB HELL》 차세대 전술 위키 허브에 오신 것을 환영합니다. 139정 무기 탄도 데이터, 2무기 자유 비교, 공식 특수 탄약 및 부착물 데이터베이스를 한눈에 확인하세요.",
+        t1: "139정 무기", t1Sub: "공식 위키 동기화",
+        t2: "10종 탄약", t2Sub: "데미지 매트릭스",
+        t3: "57종 부착물", t3Sub: "공식 인벤토리",
+        t4: "7개 언어 지원", t4Sub: "다국어 지원",
+        menuHeading: "명령 메뉴 // 전술 모듈",
+        menuTag: "이동할 모듈을 선택하세요",
+        m1Status: "● 서비스 중",
+        m1Title: "Armory (무기 도감)",
+        m1Sub: "무기 도감 & 2무기 실시간 자유 비교",
+        m1Desc: "주무기·보조무기·특수무기 총 139정을 수록! 정확한 데미지 표, 실총 원형, 계약 필터, 탄약 & 부착물 연구소, 비주얼 2무기 비교 시스템을 제공합니다.",
+        m1Chips: ["📊 139정 무기", "⚖️ 자유 비교", "💥 탄약 & 부착물", "🔗 공식 위키 링크"],
+        m1Cta: "⚡ Armory 입장",
+        m2Status: "◌ 출시 예정",
+        m2Title: "출시 예정 (Coming Soon)",
+        m2Sub: "신규 모듈 개발 중",
+        m2Desc: "맵 공략, 보스 & NPC, 미션, 클래스, 전술 장비 등 추가 인텔 모듈이 개발 중입니다.",
+        m2Chips: ["🗺️ 맵 정보", "💀 보스 & NPC", "🎒 전술 장비", "📋 미션"],
+        m2Cta: "🔒 출시 예정",
+        globalVisits: "전체 누적 방문수: ",
+        userVisits: "나의 방문 횟수: ",
+        userUnit: " 회"
+      },
+      ru: {
+        headerSub: "ТАКТИЧЕСКИЙ КОМАНДНЫЙ ПОРТАЛ",
+        updateLabel: "Обновлено: ",
+        authorLabel: "Автор: ",
+        statusPill: "СИСТЕМА ОНЛАЙН // ADVANCED WIKI HUB",
+        heroDesc: "Добро пожаловать в продвинутую базу знаний ROBLOX: CQB HELL. Точная баллистика 139 видов оружия, свободное сравнение 1 на 1 и официальный справочник патронов и обвесов.",
+        t1: "139 видов оружия", t1Sub: "Синхр. с Вики",
+        t2: "10 типов патронов", t2Sub: "Матрица урона",
+        t3: "57 обвесов", t3Sub: "Оф. каталог",
+        t4: "7 языков", t4Sub: "Мультиязычность",
+        menuHeading: "ГЛАВНОЕ МЕНЮ // МОДУЛИ",
+        menuTag: "ВЫБЕРИТЕ МОДУЛЬ",
+        m1Status: "● ОНЛАЙН",
+        m1Title: "Armory (Арсенал)",
+        m1Sub: "СПРАВОЧНИК И СРАВНЕНИЕ ОРУЖИЯ",
+        m1Desc: "Все 139 образцов основного, вторичного и спецоружия с таблицами урона, фильтрами контрактов, базой патронов и визуальным сравнением.",
+        m1Chips: ["📊 139 оружия", "⚖️ Сравнение 1 на 1", "💥 Патроны и обвесы", "🔗 Ссылки на Вики"],
+        m1Cta: "⚡ ОТКРЫТЬ ARMORY",
+        m2Status: "◌ СКОРО",
+        m2Title: "Скоро (Coming Soon)",
+        m2Sub: "СЛЕДУЮЩИЙ МОДУЛЬ В РАЗРАБОТКЕ",
+        m2Desc: "Новые модули по картам, боссам, миссиям, классам и снаряжению уже в разработке.",
+        m2Chips: ["🗺️ Карты", "💀 Боссы и NPC", "🎒 Снаряжение", "📋 Миссии"],
+        m2Cta: "🔒 СКОРО",
+        globalVisits: "Всего посещений: ",
+        userVisits: "Ваши визиты: ",
+        userUnit: " раз"
+      },
+      th: {
+        headerSub: "ศูนย์รวมข้อมูลยุทธวิธีรุ่นใหม่",
+        updateLabel: "อัปเดต: ",
+        authorLabel: "ผู้สร้าง: ",
+        statusPill: "ระบบออนไลน์ // ADVANCED WIKI HUB",
+        heroDesc: "ยินดีต้อนรับสู่ศูนย์ข้อมูลขั้นสูงของ ROBLOX: CQB HELL รวมข้อมูลอาวุธทั้ง 139 กระบอก ระบบเปรียบเทียบอาวุธแบบตัวต่อตัว และคู่มือกระสุนกับของแต่งอย่างเป็นทางการ",
+        t1: "อาวุธ 139 กระบอก", t1Sub: "ซิงค์วิกิทางการ",
+        t2: "กระสุน 10 ชนิด", t2Sub: "ตารางดาเมจครบ",
+        t3: "ของแต่ง 57 ชิ้น", t3Sub: "รายการทางการ",
+        t4: "รองรับ 7 ภาษา", t4Sub: "เปลี่ยนภาษาได้ทันที",
+        menuHeading: "เมนูหลัก // โมดูลข้อมูล",
+        menuTag: "เลือกโมดูลที่ต้องการเข้าใช้งาน",
+        m1Status: "● ออนไลน์",
+        m1Title: "Armory (คลังอาวุธ)",
+        m1Sub: "คู่มืออาวุธและระบบเปรียบเทียบ 2 อาวุธ",
+        m1Desc: "สำรวจอาวุธหลัก อาวุธรอง และอาวุธพิเศษครบ 139 กระบอก พร้อมตารางดาเมจ ตัวกรองขั้นสูง คู่มือกระสุน/ของแต่ง และระบบเทียบอาวุธแบบเห็นภาพ",
+        m1Chips: ["📊 อาวุธ 139 กระบอก", "⚖️ เทียบอาวุธอิสระ", "💥 คู่มือกระสุน/ของแต่ง", "🔗 ลิงก์วิกิทางการ"],
+        m1Cta: "⚡ เข้าสู่ Armory",
+        m2Status: "◌ เร็วๆ นี้",
+        m2Title: "เร็วๆ นี้ (Coming Soon)",
+        m2Sub: "กำลังพัฒนาโมดูลใหม่",
+        m2Desc: "โมดูลข้อมูลเพิ่มเติม เช่น แผนที่ บอสและ NPC ภารกิจ คลาส และอุปกรณ์ยุทธวิธี กำลังอยู่ในระหว่างการพัฒนา",
+        m2Chips: ["🗺️ ข้อมูลแผนที่", "💀 บอส & NPC", "🎒 อุปกรณ์เสริม", "📋 ภารกิจ"],
+        m2Cta: "🔒 เร็วๆ นี้",
+        globalVisits: "ยอดเข้าชมรวมทั้งหมด: ",
+        userVisits: "จำนวนครั้งที่คุณเข้าชม: ",
+        userUnit: " ครั้ง"
       }
     };
 
+    const SUPPORTED_LANGS = ['en', 'tc', 'sc', 'ja', 'ko', 'ru', 'th'];
+
     function setLanguage(lang) {
-      try { localStorage.setItem('cqb_hell_lang', lang); } catch (e) {}
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-      const t = I18N[lang] || I18N.en;
+      const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+      try { localStorage.setItem('cqb_hell_lang', safeLang); } catch (e) {}
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = safeLang;
+      const t = I18N[safeLang] || I18N.en;
       const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
       set('ui-header-sub', t.headerSub);
@@ -816,7 +946,7 @@
       let lang = 'en';
       try {
         const saved = localStorage.getItem('cqb_hell_lang');
-        if (saved === 'en' || saved === 'tc' || saved === 'sc') lang = saved;
+        if (SUPPORTED_LANGS.includes(saved)) lang = saved;
       } catch (e) {}
       setLanguage(lang);
     });
