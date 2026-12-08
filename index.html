@@ -811,6 +811,7 @@
         mcStatus: "● ONLINE", mcTitle: "Classes", mcSub: "5 SPECIALIST CLASSES & POST-100 CALCULATOR",
         mcDesc: "Master all 5 CQB HELL character classes (Breacher, Siege, Lifeline, Overwatch, Outcast) with Lv.1–100 milestone progression tables and a live Post-100 infinite level calculator.",
         mcCta: "⚡ ENTER CLASSES",
+        mcChips: ["🔥 Breacher", "🛡️ Siege", "💉 Lifeline", "👁️ Overwatch", "💀 Outcast"],
         m2Status: "◌ COMING SOON",
         m2Title: "Coming Soon",
         m2Sub: "NEXT ADVANCED WIKI MODULE IN DEVELOPMENT",
@@ -843,6 +844,7 @@
         mcStatus: "● 已上線", mcTitle: "Classes（職業系統）", mcSub: "五大職業成長表與 100 級後即時計算機",
         mcDesc: "完整收錄 CQB HELL 五大角色職業（破門兵、重裝坦克、醫護兵、偵察兵、拾荒兵），附 Lv.1–100 里程碑數值表與 100 級後無限成長即時計算機。",
         mcCta: "⚡ 進入 Classes 職業系統",
+        mcChips: ["🔥 破門兵", "🛡️ 重裝坦克", "💉 醫護兵", "👁️ 偵察兵", "💀 拾荒兵"],
         m2Status: "◌ 即將推出",
         m2Title: "即將推出",
         m2Sub: "全新進階百科模組建置中",
@@ -875,6 +877,7 @@
         mcStatus: "● 已上线", mcTitle: "Classes（职业系统）", mcSub: "五大职业成长表与 100 级后实时计算器",
         mcDesc: "完整收录 CQB HELL 五大角色职业（破门兵、重装坦克、医护兵、侦察兵、拾荒兵），附 Lv.1–100 里程碑数值表与 100 级后无限成长实时计算器。",
         mcCta: "⚡ 进入 Classes 职业系统",
+        mcChips: ["🔥 破门兵", "🛡️ 重装坦克", "💉 医护兵", "👁️ 侦察兵", "💀 拾荒兵"],
         m2Status: "◌ 即将推出",
         m2Title: "即将推出",
         m2Sub: "全新进阶百科模组建置中",
@@ -907,6 +910,7 @@
         mcStatus: "● 公開中", mcTitle: "Classes（クラス・職業）", mcSub: "5クラス成長表 & Lv.100+ 計算機",
         mcDesc: "全5クラス（Breacher・Siege・Lifeline・Overwatch・Outcast）のマイルストーン解放、Lv.1–100成長表、Lv.100以降の無限レベル計算機を収録。",
         mcCta: "⚡ Classes を見る",
+        mcChips: ["🔥 Breacher", "🛡️ Siege", "💉 Lifeline", "👁️ Overwatch", "💀 Outcast"],
         m2Status: "◌ 近日公開",
         m2Title: "近日公開 (Coming Soon)",
         m2Sub: "新モジュール開発中",
@@ -939,6 +943,7 @@
         mcStatus: "● 서비스 중", mcTitle: "Classes (클래스 / 직업)", mcSub: "5대 클래스 성장표 & Lv.100+ 계산기",
         mcDesc: "CQB HELL 5대 클래스(Breacher, Siege, Lifeline, Overwatch, Outcast)의 마일스톤, Lv.1–100 스탯표 및 실시간 무한 레벨 계산기를 제공합니다.",
         mcCta: "⚡ Classes 입장",
+        mcChips: ["🔥 브리처", "🛡️ 시즈", "💉 라이프라인", "👁️ 오버워치", "💀 아웃캐스트"],
         m2Status: "◌ 출시 예정",
         m2Title: "출시 예정 (Coming Soon)",
         m2Sub: "신규 모듈 개발 중",
@@ -971,6 +976,7 @@
         mcStatus: "● ОНЛАЙН", mcTitle: "Classes (Классы)", mcSub: "5 КЛАССОВ И КАЛЬКУЛЯТОР 100+",
         mcDesc: "Все 5 классов персонажей CQB HELL с таблицами прогрессии Lv.1–100 и интерактивным калькулятором бонусов после 100 уровня.",
         mcCta: "⚡ ОТКРЫТЬ CLASSES",
+        mcChips: ["🔥 Штурмовик", "🛡️ Танк", "💉 Медик", "👁️ Наблюдатель", "💀 Изгой"],
         m2Status: "◌ СКОРО",
         m2Title: "Скоро (Coming Soon)",
         m2Sub: "СЛЕДУЮЩИЙ МОДУЛЬ В РАЗРАБОТКЕ",
@@ -1003,6 +1009,7 @@
         mcStatus: "● ออนไลน์", mcTitle: "Classes (คลาส / อาชีพ)", mcSub: "5 คลาสหลัก & เครื่องคำนวณ Lv.100+",
         mcDesc: "เจาะลึกทั้ง 5 คลาสใน CQB HELL พร้อมตารางเติบโต Lv.1–100 และเครื่องคำนวณโบนัสไม่จำกัดหลังเลเวล 100",
         mcCta: "⚡ เข้าสู่ Classes",
+        mcChips: ["🔥 บุกทะลวง", "🛡️ แทงก์", "💉 แพทย์", "👁️ สอดแนม", "💀 นอกคอก"],
         m2Status: "◌ เร็วๆ นี้",
         m2Title: "เร็วๆ นี้ (Coming Soon)",
         m2Sub: "กำลังพัฒนาโมดูลใหม่",
@@ -1059,6 +1066,7 @@
       set('ui-footer-user-unit', t.userUnit);
 
       document.getElementById('ui-m1-chips').innerHTML = t.m1Chips.map(c => `<span class="feature-chip">${c}</span>`).join('');
+      if (t.mcChips && document.getElementById('ui-mc-chips')) document.getElementById('ui-mc-chips').innerHTML = t.mcChips.map(c => `<span class="feature-chip">${c}</span>`).join('');
       document.getElementById('ui-m2-chips').innerHTML = t.m2Chips.map(c => `<span class="feature-chip">${c}</span>`).join('');
     }
 
