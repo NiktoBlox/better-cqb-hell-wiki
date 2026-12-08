@@ -541,6 +541,29 @@
     }
     .app-footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
     .app-footer a:hover { color: #fff; text-decoration: underline; }
+    .footer-feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      padding: 7px 16px;
+      border-radius: 7px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan) !important;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-decoration: none !important;
+      transition: all 0.2s;
+    }
+    .footer-feedback-btn:hover {
+      background: var(--cyan);
+      color: #000 !important;
+      box-shadow: 0 0 16px var(--cyan-glow);
+      transform: translateY(-1px);
+    }
     .footer-stats-row {
       display: flex;
       flex-wrap: wrap;
@@ -597,7 +620,7 @@
           <span id="ui-update-label">Updated: </span>
           <strong class="cyan">12/08/2026</strong>
         </div>
-        <a href="https://www.roblox.com/users/78259680" target="_blank" rel="noopener noreferrer" class="meta-badge" title="NiktoBlox Roblox Profile">
+        <a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer" class="meta-badge" title="NiktoBlox Roblox Profile">
           <span>🎖️</span>
           <span id="ui-author-label">Author: </span>
           <strong class="accent">NiktoBlox</strong>
@@ -605,7 +628,7 @@
         <div class="lang-select-wrap">
           <select class="lang-select" id="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
             <option value="en">🇺🇸 English</option>
-            <option value="tc">🇹🇼 繁體中文</option>
+            <option value="tc">TW/HK 繁體中文</option>
             <option value="sc">🇨🇳 简体中文</option>
             <option value="ja">🇯🇵 日本語</option>
             <option value="ko">🇰🇷 한국어</option>
@@ -743,7 +766,12 @@
       <div>Better CQB HELL | Advanced Wiki</div>
       <div>
         <span id="ui-footer-author">Author: </span>
-        <a href="https://www.roblox.com/users/78259680" target="_blank" rel="noopener noreferrer">NiktoBlox</a>
+        <a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer">NiktoBlox</a>
+      </div>
+      <div>
+        <a class="footer-feedback-btn" href="https://tally.so/r/Gezlbk" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> <span>Comments and Suggestions</span>
+        </a>
       </div>
       <div class="footer-stats-row">
         <div class="footer-stat-badge">
