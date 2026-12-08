@@ -356,10 +356,11 @@
     /* Menu Portal Grid */
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
-    @media (max-width: 860px) { .portal-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .portal-grid { grid-template-columns: 1fr; } }
 
     .portal-card {
       background: var(--bg-card);
@@ -676,10 +677,39 @@
           </div>
         </a>
 
-        <!-- 2. Coming Soon -->
-        <div class="portal-card coming-soon" aria-disabled="true">
+        <!-- 2. Classes -->
+        <a class="portal-card live" href="classes.html" style="border-left-color: var(--cyan); border-color: rgba(0, 229, 255, 0.4);">
           <div class="card-top-meta">
             <span class="module-index">MODULE 02</span>
+            <span class="module-status online" id="ui-mc-status">● ONLINE</span>
+          </div>
+          <div class="portal-card-head">
+            <div class="portal-icon-box" style="background: var(--cyan-soft); border-color: rgba(0, 229, 255, 0.45);">⚔️</div>
+            <div>
+              <div class="portal-card-title" id="ui-mc-title">Classes</div>
+              <div class="portal-card-sub" id="ui-mc-sub" style="color: var(--cyan);">5 SPECIALIST CLASSES &amp; POST-100 CALCULATOR</div>
+            </div>
+          </div>
+          <p class="portal-card-desc" id="ui-mc-desc">
+            Master all 5 CQB HELL character classes (Breacher, Siege, Lifeline, Overwatch, Outcast) with Lv.1–100 milestone progression tables and a live Post-100 infinite level calculator.
+          </p>
+          <div class="feature-chips" id="ui-mc-chips">
+            <span class="feature-chip">🔥 Breacher</span>
+            <span class="feature-chip">🛡️ Siege</span>
+            <span class="feature-chip">💉 Lifeline</span>
+            <span class="feature-chip">👁️ Overwatch</span>
+            <span class="feature-chip">💀 Outcast</span>
+          </div>
+          <div class="portal-cta" style="background: var(--cyan); box-shadow: 0 0 18px rgba(0, 229, 255, 0.3);">
+            <span id="ui-mc-cta">⚡ ENTER CLASSES</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 3. Coming Soon -->
+        <div class="portal-card coming-soon" aria-disabled="true">
+          <div class="card-top-meta">
+            <span class="module-index">MODULE 03</span>
             <span class="module-status locked" id="ui-m2-status">◌ COMING SOON</span>
           </div>
           <div class="portal-card-head">
@@ -750,6 +780,9 @@
         m1Desc: "Explore all 139 Primary, Secondary, and Tertiary weapons with verified damage matrices, real-world counterparts, contract filters, official ammo & attachment lab, and an ultra-wide visual head-to-head comparison system.",
         m1Chips: ["📊 139 Weapons", "⚖️ Free VS Compare", "💥 Ammo & Mods Lab", "🔗 Official Wiki Links"],
         m1Cta: "⚡ ENTER ARMORY",
+        mcStatus: "● ONLINE", mcTitle: "Classes", mcSub: "5 SPECIALIST CLASSES & POST-100 CALCULATOR",
+        mcDesc: "Master all 5 CQB HELL character classes (Breacher, Siege, Lifeline, Overwatch, Outcast) with Lv.1–100 milestone progression tables and a live Post-100 infinite level calculator.",
+        mcCta: "⚡ ENTER CLASSES",
         m2Status: "◌ COMING SOON",
         m2Title: "Coming Soon",
         m2Sub: "NEXT ADVANCED WIKI MODULE IN DEVELOPMENT",
@@ -778,6 +811,9 @@
         m1Desc: "完整收錄全 139 把主武器、副武器與特殊武器，內建精準彈藥傷害矩陣、現實原型槍資料、軍工契約篩選、官方彈藥與配件實驗室，以及頁籤式視覺化雙武器對比系統。",
         m1Chips: ["📊 139 把武器", "⚖️ 自由跨系列對比", "💥 彈藥與配件庫", "🔗 官方原網址直達"],
         m1Cta: "⚡ 進入 Armory 軍械庫",
+        mcStatus: "● 已上線", mcTitle: "Classes（職業系統）", mcSub: "五大職業成長表與 100 級後即時計算機",
+        mcDesc: "完整收錄 CQB HELL 五大角色職業（破門兵、重裝坦克、醫護兵、偵察兵、拾荒兵），附 Lv.1–100 里程碑數值表與 100 級後無限成長即時計算機。",
+        mcCta: "⚡ 進入 Classes 職業系統",
         m2Status: "◌ 即將推出",
         m2Title: "即將推出",
         m2Sub: "全新進階百科模組建置中",
@@ -806,6 +842,9 @@
         m1Desc: "完整收录全 139 把主武器、副武器与特殊武器，内建精准弹药伤害矩阵、现实原型枪资料、军工契约筛选、官方弹药与配件实验室，以及页签式可视化双武器对比系统。",
         m1Chips: ["📊 139 把武器", "⚖️ 自由跨系列对比", "💥 弹药与配件库", "🔗 官方原网址直达"],
         m1Cta: "⚡ 进入 Armory 军械库",
+        mcStatus: "● 已上线", mcTitle: "Classes（职业系统）", mcSub: "五大职业成长表与 100 级后实时计算器",
+        mcDesc: "完整收录 CQB HELL 五大角色职业（破门兵、重装坦克、医护兵、侦察兵、拾荒兵），附 Lv.1–100 里程碑数值表与 100 级后无限成长实时计算器。",
+        mcCta: "⚡ 进入 Classes 职业系统",
         m2Status: "◌ 即将推出",
         m2Title: "即将推出",
         m2Sub: "全新进阶百科模组建置中",
@@ -834,6 +873,9 @@
         m1Desc: "全139丁のメイン・サブ・特殊武器を収録。正確なダメージ表、実銃モデル、軍需契約フィルター、弾薬＆アタッチメントラボ、ビジュアル2武器比較を搭載。",
         m1Chips: ["📊 139 丁の武器", "⚖️ 2武器フリー比較", "💥 弾薬＆パーツ図鑑", "🔗 公式Wikiリンク"],
         m1Cta: "⚡ Armory に入る",
+        mcStatus: "● 公開中", mcTitle: "Classes（クラス・職業）", mcSub: "5クラス成長表 & Lv.100+ 計算機",
+        mcDesc: "全5クラス（Breacher・Siege・Lifeline・Overwatch・Outcast）のマイルストーン解放、Lv.1–100成長表、Lv.100以降の無限レベル計算機を収録。",
+        mcCta: "⚡ Classes を見る",
         m2Status: "◌ 近日公開",
         m2Title: "近日公開 (Coming Soon)",
         m2Sub: "新モジュール開発中",
@@ -862,6 +904,9 @@
         m1Desc: "주무기·보조무기·특수무기 총 139정을 수록! 정확한 데미지 표, 실총 원형, 계약 필터, 탄약 & 부착물 연구소, 비주얼 2무기 비교 시스템을 제공합니다.",
         m1Chips: ["📊 139정 무기", "⚖️ 자유 비교", "💥 탄약 & 부착물", "🔗 공식 위키 링크"],
         m1Cta: "⚡ Armory 입장",
+        mcStatus: "● 서비스 중", mcTitle: "Classes (클래스 / 직업)", mcSub: "5대 클래스 성장표 & Lv.100+ 계산기",
+        mcDesc: "CQB HELL 5대 클래스(Breacher, Siege, Lifeline, Overwatch, Outcast)의 마일스톤, Lv.1–100 스탯표 및 실시간 무한 레벨 계산기를 제공합니다.",
+        mcCta: "⚡ Classes 입장",
         m2Status: "◌ 출시 예정",
         m2Title: "출시 예정 (Coming Soon)",
         m2Sub: "신규 모듈 개발 중",
@@ -890,6 +935,9 @@
         m1Desc: "Все 139 образцов основного, вторичного и спецоружия с таблицами урона, фильтрами контрактов, базой патронов и визуальным сравнением.",
         m1Chips: ["📊 139 оружия", "⚖️ Сравнение 1 на 1", "💥 Патроны и обвесы", "🔗 Ссылки на Вики"],
         m1Cta: "⚡ ОТКРЫТЬ ARMORY",
+        mcStatus: "● ОНЛАЙН", mcTitle: "Classes (Классы)", mcSub: "5 КЛАССОВ И КАЛЬКУЛЯТОР 100+",
+        mcDesc: "Все 5 классов персонажей CQB HELL с таблицами прогрессии Lv.1–100 и интерактивным калькулятором бонусов после 100 уровня.",
+        mcCta: "⚡ ОТКРЫТЬ CLASSES",
         m2Status: "◌ СКОРО",
         m2Title: "Скоро (Coming Soon)",
         m2Sub: "СЛЕДУЮЩИЙ МОДУЛЬ В РАЗРАБОТКЕ",
@@ -918,6 +966,9 @@
         m1Desc: "สำรวจอาวุธหลัก อาวุธรอง และอาวุธพิเศษครบ 139 กระบอก พร้อมตารางดาเมจ ตัวกรองขั้นสูง คู่มือกระสุน/ของแต่ง และระบบเทียบอาวุธแบบเห็นภาพ",
         m1Chips: ["📊 อาวุธ 139 กระบอก", "⚖️ เทียบอาวุธอิสระ", "💥 คู่มือกระสุน/ของแต่ง", "🔗 ลิงก์วิกิทางการ"],
         m1Cta: "⚡ เข้าสู่ Armory",
+        mcStatus: "● ออนไลน์", mcTitle: "Classes (คลาส / อาชีพ)", mcSub: "5 คลาสหลัก & เครื่องคำนวณ Lv.100+",
+        mcDesc: "เจาะลึกทั้ง 5 คลาสใน CQB HELL พร้อมตารางเติบโต Lv.1–100 และเครื่องคำนวณโบนัสไม่จำกัดหลังเลเวล 100",
+        mcCta: "⚡ เข้าสู่ Classes",
         m2Status: "◌ เร็วๆ นี้",
         m2Title: "เร็วๆ นี้ (Coming Soon)",
         m2Sub: "กำลังพัฒนาโมดูลใหม่",
@@ -957,6 +1008,11 @@
       set('ui-m1-sub', t.m1Sub);
       set('ui-m1-desc', t.m1Desc);
       set('ui-m1-cta', t.m1Cta);
+      set('ui-mc-status', t.mcStatus);
+      set('ui-mc-title', t.mcTitle);
+      set('ui-mc-sub', t.mcSub);
+      set('ui-mc-desc', t.mcDesc);
+      set('ui-mc-cta', t.mcCta);
       set('ui-m2-status', t.m2Status);
       set('ui-m2-title', t.m2Title);
       set('ui-m2-sub', t.m2Sub);

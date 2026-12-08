@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Better CQB HELL | Advanced Wiki — Classes</title>
+  <meta name="description" content="CQB HELL Character Classes Guide — Breacher, Siege, Lifeline, Overwatch, Outcast stats, milestones, and live Post-100 infinite level calculator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #07080c;
+      --bg-surface: #0d1017;
+      --bg-card: #121620;
+      --bg-input: #0a0c12;
+      --border: #222838;
+      --border-bright: #353f59;
+      --text-main: #edf1f7;
+      --text-muted: #9aa4b8;
+      --text-dim: #667085;
+      --accent: #ff5a1f;
+      --accent-soft: rgba(255, 90, 31, 0.14);
+      --accent-glow: rgba(255, 90, 31, 0.45);
+      --cyan: #00e5ff;
+      --cyan-soft: rgba(0, 229, 255, 0.12);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --font-display: 'Chakra Petch', 'Noto Sans TC', sans-serif;
+      --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 90, 31, 0.11), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(0, 229, 255, 0.07), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-attachment: fixed;
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 8, 12, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+    .header-inner {
+      max-width: 1440px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-emblem {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #bd3300);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 15px; color: #fff;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .brand-text h1 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.15; }
+    .brand-text h1 span { color: var(--accent); }
+    .brand-text p { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+    .nav-switcher {
+      display: flex; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px; gap: 4px; flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      font-family: var(--font-display); font-size: 13px; font-weight: 600;
+      padding: 6px 13px; border-radius: 6px; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+    }
+    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    .nav-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .meta-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 6px; font-family: var(--font-mono);
+      font-size: 11px; color: var(--text-muted); text-decoration: none; white-space: nowrap;
+    }
+    .meta-badge strong.cyan { color: var(--cyan); }
+    .meta-badge strong.accent { color: var(--accent); }
+    a.meta-badge:hover { border-color: var(--accent); color: #fff; }
+
+    .lang-select-wrap { position: relative; display: inline-flex; align-items: center; }
+    .lang-select {
+      background: var(--bg-surface); border: 1px solid var(--border-bright); color: var(--text-main);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      padding: 6px 28px 6px 11px; border-radius: 6px; cursor: pointer; outline: none;
+      appearance: none; -webkit-appearance: none;
+    }
+    .lang-select:hover, .lang-select:focus { border-color: var(--accent); }
+    .lang-select option { background: #10141f; color: #edf1f7; }
+    .lang-select-arrow { position: absolute; right: 9px; pointer-events: none; font-size: 10px; color: var(--accent); }
+
+    /* Container */
+    .container { max-width: 1440px; width: 100%; margin: 0 auto; padding: 26px 24px 64px; flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(135deg, rgba(18, 22, 32, 0.94), rgba(10, 12, 18, 0.96));
+      border: 1px solid var(--border-bright); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .banner-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .banner-title h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff; letter-spacing: 0.6px; }
+    .banner-title h2 span { color: var(--accent); }
+    .banner-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; max-width: 900px; }
+    .wiki-btn {
+      background: var(--accent-soft); border: 1px solid rgba(255, 90, 31, 0.45); color: var(--accent);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      padding: 8px 14px; border-radius: 6px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; white-space: nowrap;
+    }
+    .wiki-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 14px var(--accent-glow); }
+
+    .rules-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+    .rule-pill {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 12px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+    }
+    .rule-pill strong { color: var(--cyan); }
+
+    /* Class Tabs */
+    .class-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 900px) { .class-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .class-tab {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; cursor: pointer; text-align: left; color: var(--text-muted);
+      display: flex; align-items: center; gap: 12px; transition: all 0.2s;
+    }
+    .class-tab:hover { border-color: var(--border-bright); color: #fff; transform: translateY(-2px); }
+    .class-tab.active {
+      background: #171d2c; border-color: var(--tab-color, var(--accent));
+      box-shadow: 0 0 20px rgba(255, 90, 31, 0.18); color: #fff;
+    }
+    .class-tab-icon { font-size: 26px; }
+    .class-tab-name { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; }
+    .class-tab-role { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+    /* Class Detail Panel */
+    .class-detail-panel {
+      background: var(--bg-surface); border: 1px solid var(--border-bright);
+      border-radius: 14px; overflow: hidden;
+    }
+    .class-detail-head {
+      padding: 20px 24px; border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .class-detail-title { display: flex; align-items: center; gap: 14px; }
+    .class-detail-title h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #fff; }
+    .class-detail-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 22px; }
+
+    .sub-heading {
+      font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.6px; margin-bottom: 10px;
+    }
+
+    /* Milestones Grid */
+    .milestones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .milestone-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-top: 2px solid var(--cyan);
+      border-radius: 8px; padding: 14px;
+    }
+    .ms-lv { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--cyan); letter-spacing: 0.8px; }
+    .ms-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #fff; margin: 4px 0; }
+    .ms-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Progression Table */
+    .table-wrap { overflow-x: auto; }
+    .prog-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; }
+    .prog-table th, .prog-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: center; }
+    .prog-table th { background: #0c0f16; color: var(--text-muted); font-size: 11px; }
+    .prog-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+    .prog-table tr.lv100-row { background: rgba(255, 90, 31, 0.08); font-weight: 700; }
+    .val-locked { color: var(--text-dim); opacity: 0.65; }
+    .val-active { color: var(--green); font-weight: 700; }
+
+    /* Interactive Post-100 Calculator */
+    .calc-panel {
+      background: linear-gradient(145deg, #111622, #0b0d14);
+      border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .calc-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .calc-input-box {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--bg-input); border: 1px solid var(--border-bright);
+      padding: 8px 14px; border-radius: 8px;
+    }
+    .calc-input-box label { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); font-weight: 700; }
+    .calc-input-box input {
+      background: transparent; border: none; color: #fff; font-family: var(--font-display);
+      font-size: 20px; font-weight: 700; width: 110px; outline: none;
+    }
+    .preset-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .preset-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 6px 11px; border-radius: 6px; cursor: pointer; transition: all 0.18s;
+    }
+    .preset-btn:hover, .preset-btn.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+    .calc-bonus-pill {
+      margin-left: auto; font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent);
+      padding: 7px 14px; border-radius: 8px;
+    }
+
+    .calc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .calc-class-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .calc-class-head {
+      font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .calc-stat-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px;
+    }
+    .calc-stat-row span:first-child { color: var(--text-muted); }
+    .calc-stat-row strong { color: var(--cyan); font-size: 12px; }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border); background: rgba(8, 9, 14, 0.94);
+      padding: 22px 20px; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+    }
+    .app-footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" title="Better CQB HELL | Advanced Wiki">
+        <div class="brand-emblem">CQB</div>
+        <div class="brand-text">
+          <h1><span>Better CQB HELL</span> | Advanced Wiki</h1>
+          <p id="ui-header-sub">NEXT-GEN TACTICAL COMMAND PORTAL</p>
+        </div>
+      </a>
+
+      <nav class="nav-switcher">
+        <a class="nav-btn" href="index.html"><span>🏠</span> <span id="ui-nav-home">Home</span></a>
+        <a class="nav-btn" href="https://niktoblox.github.io/cqb-hell-armory/">
+          <img src="images/armory-icon.png" alt="" style="width:16px; height:16px; object-fit:contain;">
+          <span id="ui-nav-armory">Armory</span>
+        </a>
+        <span class="nav-btn active"><span>⚔️</span> <span id="ui-nav-classes">Classes</span></span>
+      </nav>
+
+      <div class="header-actions">
+        <div class="meta-badge"><span>🕒</span> <span id="ui-update-label">Updated: </span><strong class="cyan">12/08/2026</strong></div>
+        <a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer" class="meta-badge">
+          <span>🎖️</span> <span id="ui-author-label">Author: </span><strong class="accent">NiktoBlox</strong>
+        </a>
+        <div class="lang-select-wrap">
+          <select class="lang-select" id="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+            <option value="en">🇺🇸 English</option>
+            <option value="tc">🇹🇼 繁體中文</option>
+            <option value="sc">🇨🇳 简体中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="th">🇹🇭 ภาษาไทย</option>
+          </select>
+          <span class="lang-select-arrow">▾</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <div class="banner-top">
+        <div class="banner-title">
+          <h2>⚔️ <span>CQB HELL</span> // <span id="ui-page-title" style="color:#fff;">CHARACTER CLASSES</span></h2>
+        </div>
+        <a class="wiki-btn" href="https://cqb-hell.fandom.com/wiki/Classes" target="_blank" rel="noopener noreferrer">
+          <span>🔗</span> <span id="ui-official-wiki">Official Wiki</span>
+        </a>
+      </div>
+      <p class="banner-desc" id="ui-page-desc"></p>
+      <div class="rules-strip" id="ui-rules-strip"></div>
+    </section>
+
+    <!-- 5 Class Selector Tabs -->
+    <section class="class-tabs" id="class-tabs"></section>
+
+    <!-- Active Class Dossier -->
+    <section class="class-detail-panel" id="class-detail-panel"></section>
+
+    <!-- Live Interactive Post-100 Infinite Progression Calculator -->
+    <section class="calc-panel">
+      <div>
+        <h3 style="font-family:var(--font-display); font-size:20px; color:#fff;">🧮 <span id="ui-calc-title">Post-100 Infinite Level Calculator</span></h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:4px;" id="ui-calc-desc"></p>
+      </div>
+      <div class="calc-controls">
+        <div class="calc-input-box">
+          <label for="calc-lv-input" id="ui-calc-lv-lbl">LEVEL:</label>
+          <input type="number" id="calc-lv-input" min="100" max="100000" value="250" oninput="renderCalculator()">
+        </div>
+        <div class="preset-btns">
+          <button class="preset-btn" onclick="setCalcLevel(100)">Lv. 100</button>
+          <button class="preset-btn" onclick="setCalcLevel(150)">Lv. 150</button>
+          <button class="preset-btn" onclick="setCalcLevel(200)">Lv. 200</button>
+          <button class="preset-btn" onclick="setCalcLevel(250)">Lv. 250</button>
+          <button class="preset-btn" onclick="setCalcLevel(300)">Lv. 300</button>
+          <button class="preset-btn" onclick="setCalcLevel(500)">Lv. 500</button>
+          <button class="preset-btn" onclick="setCalcLevel(1000)">Lv. 1000</button>
+        </div>
+        <div class="calc-bonus-pill" id="calc-bonus-pill">+1.50%</div>
+      </div>
+      <div class="calc-results-grid" id="calc-results-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>Better CQB HELL | Advanced Wiki — <span id="ui-footer-author">Author: </span><a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer">NiktoBlox</a></div>
+  </footer>
+
+  <script>
+    const SUPPORTED_LANGS = ['en', 'tc', 'sc', 'ja', 'ko', 'ru', 'th'];
+    let currentLang = 'en';
+    let activeClassId = 'breacher';
+
+    const UI = {
+      en: {
+        headerSub: "NEXT-GEN TACTICAL COMMAND PORTAL", navHome: "Home", navArmory: "Armory", navClasses: "Classes",
+        updateLabel: "Updated: ", authorLabel: "Author: ", officialWiki: "Official Wiki",
+        pageTitle: "CHARACTER CLASSES",
+        pageDesc: "Unlocked at Level 5, classes define your combat specializations, passive bonuses, and tactical role in CQB HELL. Passive advantages scale with class XP up to the Level 100 soft cap, then continue stacking infinitely at +0.01% per level.",
+        rules: ["🔓 Unlock: <strong>Level 5</strong>", "📈 Soft Cap: <strong>Level 100</strong>", "♾️ Post-100: <strong>+0.01% / Level</strong>", "🎭 Custom Skins: <strong>Available via Points</strong>"],
+        milestonesTitle: "🎯 MILESTONE UNLOCKS",
+        progTitle: "📊 PER-LEVEL STATS PROGRESSION (LEVELS 1–100)",
+        locked: "Locked",
+        calcTitle: "POST-100 INFINITE LEVEL CALCULATOR",
+        calcDesc: "Formula: Bonus = (Your Level − 100) × 0.01% added to every Lv.100 baseline stat. Enter any level ≥ 100 below to see live stats for all 5 classes!",
+        calcLvLbl: "LEVEL:",
+        calcBonusPrefix: "Post-100 Bonus: "
+      },
+      tc: {
+        headerSub: "次世代戰術情報主入口平台", navHome: "首頁", navArmory: "武器軍械庫", navClasses: "職業",
+        updateLabel: "更新時間：", authorLabel: "網站製作者：", officialWiki: "官方原網址",
+        pageTitle: "角色職業系統 (CLASSES)",
+        pageDesc: "角色達 Lv.5 解鎖職業系統，決定您在 CQB HELL 中的戰術定位與被動加成。職業被動隨經驗值成長至 Lv.100 軟上限，突破 100 級後仍可無限疊加（每級 +0.01%）。各職業皆有專屬外觀，亦可花費點數使用自訂造型。",
+        rules: ["🔓 解鎖條件：<strong>等級 5</strong>", "📈 軟上限：<strong>等級 100</strong>", "♾️ 100 級後：<strong>每級 +0.01%</strong>", "🎭 自訂外觀：<strong>可花費點數啟用</strong>"],
+        milestonesTitle: "🎯 里程碑技能解鎖",
+        progTitle: "📊 等級數值成長表（Lv.1 – Lv.100）",
+        locked: "未解鎖",
+        calcTitle: "100 級後無限成長即時計算機",
+        calcDesc: "公式：額外加成 = (你的等級 − 100) × 0.01%，套用至該職業所有 Lv.100 基礎被動。輸入任意 ≥ 100 的等級即可即時換算五大職業總數值！",
+        calcLvLbl: "輸入等級：",
+        calcBonusPrefix: "突破加成："
+      },
+      sc: {
+        headerSub: "次世代战术情报主入口平台", navHome: "首页", navArmory: "武器军械库", navClasses: "职业",
+        updateLabel: "更新时间：", authorLabel: "网站制作者：", officialWiki: "官方原网址",
+        pageTitle: "角色职业系统 (CLASSES)",
+        pageDesc: "角色达 Lv.5 解锁职业系统，决定您在 CQB HELL 中的战术定位与被动加成。职业被动随经验值成长至 Lv.100 软上限，突破 100 级后仍可无限叠加（每级 +0.01%）。各职业皆有专属外观，亦可花费点数使用自定造型。",
+        rules: ["🔓 解锁条件：<strong>等级 5</strong>", "📈 软上限：<strong>等级 100</strong>", "♾️ 100 级后：<strong>每级 +0.01%</strong>", "🎭 自定外观：<strong>可花费点数启用</strong>"],
+        milestonesTitle: "🎯 里程碑技能解锁",
+        progTitle: "📊 等级数值成长表（Lv.1 – Lv.100）",
+        locked: "未解锁",
+        calcTitle: "100 级后无限成长实时计算器",
+        calcDesc: "公式：额外加成 = (你的等级 − 100) × 0.01%，套用至该职业所有 Lv.100 基础被动。输入任意 ≥ 100 的等级即可实时换算五大职业总数值！",
+        calcLvLbl: "输入等级：",
+        calcBonusPrefix: "突破加成："
+      },
+      ja: {
+        headerSub: "次世代タクティカル情報ポータル", navHome: "ホーム", navArmory: "武器図鑑", navClasses: "クラス (職業)",
+        updateLabel: "更新日：", authorLabel: "制作者：", officialWiki: "公式Wiki",
+        pageTitle: "キャラクタークラス (CLASSES)",
+        pageDesc: "レベル5で解放。各クラス固有のパッシブボーナスはLv.100でソフトキャップに達し、以降は1レベルごとに +0.01% 無限に累積します。",
+        rules: ["🔓 解放：<strong>Lv.5</strong>", "📈 ソフトキャップ：<strong>Lv.100</strong>", "♾️ 100以降：<strong>+0.01% / Lv</strong>", "🎭 自作スキン：<strong>ポイントで使用可</strong>"],
+        milestonesTitle: "🎯 マイルストーン解放",
+        progTitle: "📊 レベル別ステータス成長 (Lv.1–100)",
+        locked: "未解放",
+        calcTitle: "Lv.100 以降の無限成長計算機",
+        calcDesc: "計算式：ボーナス = (レベル − 100) × 0.01%。任意のレベルを入力すると全5クラスの合計ボーナスを即時計算します。",
+        calcLvLbl: "レベル：",
+        calcBonusPrefix: "追加ボーナス："
+      },
+      ko: {
+        headerSub: "차세대 전술 정보 메인 포털", navHome: "홈", navArmory: "무기 도감", navClasses: "클래스 (직업)",
+        updateLabel: "업데이트: ", authorLabel: "제작자: ", officialWiki: "공식 위키",
+        pageTitle: "캐릭터 클래스 (CLASSES)",
+        pageDesc: "레벨 5에 해금되는 클래스 시스템입니다. 패시브 보너스는 Lv.100 소프트 캡까지 성장하며 이후에도 레벨당 +0.01%씩 무한 누적됩니다.",
+        rules: ["🔓 해금: <strong>Lv.5</strong>", "📈 소프트 캡: <strong>Lv.100</strong>", "♾️ 100 이후: <strong>+0.01% / Lv</strong>", "🎭 커스텀 스킨: <strong>포인트로 사용 가능</strong>"],
+        milestonesTitle: "🎯 마일스톤 해금",
+        progTitle: "📊 레벨별 스탯 성장표 (Lv.1–100)",
+        locked: "잠김",
+        calcTitle: "Lv.100 이후 무한 성장 계산기",
+        calcDesc: "공식: 보너스 = (레벨 − 100) × 0.01%. 100 이상의 레벨을 입력하면 5개 클래스의 실시간 최종 스탯을 계산합니다.",
+        calcLvLbl: "레벨:",
+        calcBonusPrefix: "추가 보너스: "
+      },
+      ru: {
+        headerSub: "ТАКТИЧЕСКИЙ КОМАНДНЫЙ ПОРТАЛ", navHome: "Главная", navArmory: "Арсенал", navClasses: "Классы",
+        updateLabel: "Обновлено: ", authorLabel: "Автор: ", officialWiki: "Оф. Вики",
+        pageTitle: "КЛАССЫ ПЕРСОНАЖЕЙ (CLASSES)",
+        pageDesc: "Открываются на 5 уровне. Пассивные бонусы растут до мягкого капа на 100 уровне, а затем продолжают бесконечно накапливаться по +0.01% за уровень.",
+        rules: ["🔓 Открытие: <strong>Ур. 5</strong>", "📈 Мягкий кап: <strong>Ур. 100</strong>", "♾️ После 100: <strong>+0.01% / ур.</strong>", "🎭 Свои скины: <strong>За очки</strong>"],
+        milestonesTitle: "🎯 ЭТАПЫ ОТКРЫТИЯ",
+        progTitle: "📊 ПРОГРЕССИЯ ПО УРОВНЯМ (1–100)",
+        locked: "Закрыто",
+        calcTitle: "КАЛЬКУЛЯТОР УРОВНЕЙ ПОСЛЕ 100",
+        calcDesc: "Формула: Бонус = (Уровень − 100) × 0.01% ко всем базовым параметрам 100 уровня.",
+        calcLvLbl: "УРОВЕНЬ:",
+        calcBonusPrefix: "Бонус: "
+      },
+      th: {
+        headerSub: "ศูนย์รวมข้อมูลยุทธวิธีรุ่นใหม่", navHome: "หน้าหลัก", navArmory: "คลังอาวุธ", navClasses: "คลาส (อาชีพ)",
+        updateLabel: "อัปเดต: ", authorLabel: "ผู้สร้าง: ", officialWiki: "วิกิทางการ",
+        pageTitle: "ระบบคลาส / อาชีพ (CLASSES)",
+        pageDesc: "ปลดล็อกที่เลเวล 5 ค่าสเตตัสติดตัวจะเติบโตจนถึงซอฟต์แคปที่เลเวล 100 และสามารถสะสมต่อได้ไม่จำกัดที่ +0.01% ต่อเลเวล",
+        rules: ["🔓 ปลดล็อก: <strong>Lv.5</strong>", "📈 ซอฟต์แคป: <strong>Lv.100</strong>", "♾️ หลัง Lv.100: <strong>+0.01% / เลเวล</strong>", "🎭 สกินตัวเอง: <strong>ใช้แต้มปลดล็อกได้</strong>"],
+        milestonesTitle: "🎯 การปลดล็อกตามเลเวล",
+        progTitle: "📊 ตารางการเติบโต (Lv.1–100)",
+        locked: "ล็อกอยู่",
+        calcTitle: "เครื่องคำนวณโบนัสหลังเลเวล 100",
+        calcDesc: "สูตร: โบนัส = (เลเวล − 100) × 0.01% บวกเพิ่มให้ทุกค่าสเตตัสพื้นฐานของ Lv.100",
+        calcLvLbl: "เลเวล:",
+        calcBonusPrefix: "โบนัสเพิ่ม: "
+      }
+    };
+
+    const CLASSES_DATA = [
+      {
+        id: 'breacher', icon: '🔥', color: '#ff5a1f',
+        name: { en: 'Breacher', tc: 'Breacher（破門突擊兵）', sc: 'Breacher（破门突击兵）', ja: 'Breacher（ブリーチャー）', ko: 'Breacher (브리처)', ru: 'Breacher (Штурмовик)', th: 'Breacher (หน่วยบุกทะลวง)' },
+        shortRole: { en: 'High Fire Rate & Fast Reload', tc: '極速換彈與高射速', sc: '极速换弹与高射速', ja: '高速リロード & 高連射', ko: '고속 재장전 & 높은 연사력', ru: 'Скорострельность и перезарядка', th: 'รีโหลดไว & ยิงรัว' },
+        desc: {
+          en: 'Close-quarters combat specialist focused on high fire rate, fast reload times, lower jam chance, and reduced weapon recoil.',
+          tc: '專精室內近戰突擊的火力核心，強化換彈速度、射速、大幅降低卡彈機率並抑制槍械後座力。',
+          sc: '专精室内近战突击的火力核心，强化换弹速度、射速、大幅降低卡弹几率并抑制枪械后座力。',
+          ja: '高速リロード・連射速度・ジャム軽減・反動抑制に特化したCQB近接戦スペシャリスト。',
+          ko: '빠른 재장전, 높은 연사력, 기능고장 감소 및 반동 제어에 특화된 근접전 전문가입니다.',
+          ru: 'Специалист ближнего боя: быстрая перезарядка, высокий темп огня, меньше клинов и отдачи.',
+          th: 'ผู้เชี่ยวชาญระยะประชิด เน้นรีโหลดไว ยิงรัว ลดโอกาสขัดลำกล้อง และลดแรงดีดปืน'
+        },
+        milestones: [
+          { lv: 'LEVEL 1', name: { en: 'Reload Speed', tc: '換彈速度', sc: '换弹速度' }, desc: { en: 'Base Reload Speed unlocked (+0.2%).', tc: '解鎖基礎換彈速度加成 (+0.2%)。', sc: '解锁基础换弹速度加成 (+0.2%)。' } },
+          { lv: 'LEVEL 10', name: { en: 'Fire Rate', tc: '射擊速度', sc: '射击速度' }, desc: { en: 'Fire Rate unlocked (+0.16%).', tc: '解鎖射速提升加成 (+0.16%)。', sc: '解锁射速提升加成 (+0.16%)。' } },
+          { lv: 'LEVEL 25', name: { en: 'Jam Chance', tc: '降低卡彈機率', sc: '降低卡弹几率' }, desc: { en: 'Jam Chance reduction unlocked (-0.66%).', tc: '解鎖卡彈機率減免 (-0.66%)。', sc: '解锁卡弹几率减免 (-0.66%)。' } },
+          { lv: 'LEVEL 50', name: { en: 'Weapon Recoil', tc: '降低槍械後座力', sc: '降低枪械后座力' }, desc: { en: 'Weapon Recoil reduction unlocked (-0.39%).', tc: '解鎖武器後座力減免 (-0.39%)。', sc: '解锁武器后座力减免 (-0.39%)。' } }
+        ],
+        cols: [
+          { en: '⚡ Reload Speed', tc: '⚡ 換彈速度', sc: '⚡ 换弹速度' },
+          { en: '🚀 Fire Rate', tc: '🚀 射速', sc: '🚀 射速' },
+          { en: '⚠️ Jam Chance', tc: '⚠️ 卡彈率', sc: '⚠️ 卡弹率' },
+          { en: '🌀 Recoil', tc: '🌀 後座力', sc: '🌀 后座力' }
+        ],
+        rows: [
+          ['Lv. 1 🏆', '+0.2%', null, null, null],
+          ['Lv. 10 🏆', '+2.0%', '+0.16%', null, null],
+          ['Lv. 25 🏆', '+5.0%', '+2.64%', '-0.66%', null],
+          ['Lv. 50 🏆', '+10.0%', '+6.76%', '-17.11%', '-0.39%'],
+          ['Lv. 100 🏆', '+20.0%', '+15.00%', '-50.00%', '-20.00%']
+        ],
+        calcStats: [
+          { label: { en: '⚡ Reload Speed', tc: '⚡ 換彈速度', sc: '⚡ 换弹速度' }, base: 20, sign: '+' },
+          { label: { en: '🚀 Fire Rate', tc: '🚀 射速', sc: '🚀 射速' }, base: 15, sign: '+' },
+          { label: { en: '⚠️ Jam Chance', tc: '⚠️ 卡彈機率', sc: '⚠️ 卡弹几率' }, base: 50, sign: '-' },
+          { label: { en: '🌀 Weapon Recoil', tc: '🌀 武器後座力', sc: '🌀 武器后座力' }, base: 20, sign: '-' }
+        ]
+      },
+      {
+        id: 'siege', icon: '🛡️', color: '#38bdf8',
+        name: { en: 'Siege', tc: 'Siege（重裝攻堅坦克）', sc: 'Siege（重装攻坚坦克）', ja: 'Siege（シージ）', ko: 'Siege (시즈)', ru: 'Siege (Танк)', th: 'Siege (หน่วยแทงก์หุ้มเกราะ)' },
+        shortRole: { en: 'Tank HP, Armor & Resistance', tc: '高血量、護甲與減傷', sc: '高血量、护甲与减伤', ja: '高HP・アーマー・被ダメ軽減', ko: '최대 HP, 방탄복 & 피해 저항', ru: 'Броня, HP и сопротивление', th: 'เลือดเยอะ เกราะหนา & ลดดาเมจ' },
+        desc: {
+          en: 'Tank specialist focused on heavy damage resistance, increased max health, stronger armor durability, and crystal-clear low-HP vision.',
+          tc: '前線承傷坦克專家，大幅提升最大生命值、護甲耐久度、傷害抗性，並消除殘血時的灰階視野干擾。',
+          sc: '前线承伤坦克专家，大幅提升最大生命值、护甲耐久度、伤害抗性，并消除残血时的灰阶视野干扰。',
+          ja: '最大HP・アーマー耐久・ダメージ耐性・低HP時の視界改善に特化したタンク役。',
+          ko: '최대 체력, 방탄복 내구도, 피해 저항 및 저체력 시야 개선에 특화된 탱커입니다.',
+          ru: 'Танк с высоким запасом здоровья, прочной бронёй, снижением урона и ясным зрением при низком HP.',
+          th: 'สายแทงก์เน้นเพิ่มเลือดสูงสุด เกราะหนาขึ้น ลดความเสียหายที่ได้รับ และมองเห็นชัดแม้เลือดน้อย'
+        },
+        milestones: [
+          { lv: 'LEVEL 1', name: { en: 'Max HP', tc: '最大生命值', sc: '最大生命值' }, desc: { en: 'Base Max HP unlocked (+0.35%).', tc: '解鎖基礎最大生命值提升 (+0.35%)。', sc: '解锁基础最大生命值提升 (+0.35%)。' } },
+          { lv: 'LEVEL 10', name: { en: 'Armor Health', tc: '護甲耐久值', sc: '护甲耐久值' }, desc: { en: 'Armor Health unlocked (+0.27%).', tc: '解鎖防彈護甲額外血量 (+0.27%)。', sc: '解锁防弹护甲额外血量 (+0.27%)。' } },
+          { lv: 'LEVEL 25', name: { en: 'Steady Vision', tc: '穩定視野', sc: '稳定视野' }, desc: { en: 'Low-HP grayscale screen clearer unlocked.', tc: '解鎖低血量畫面清晰度提升（Lv.50 起 100% 清晰＋紅邊警示）。', sc: '解锁低血量画面清晰度提升（Lv.50 起 100% 清晰＋红边警示）。' } },
+          { lv: 'LEVEL 50', name: { en: 'Damage Resistance', tc: '傷害減免抗性', sc: '伤害减免抗性' }, desc: { en: 'Damage Resistance unlocked (+0.49%).', tc: '解鎖全傷害減免抗性 (+0.49%)。', sc: '解锁全伤害减免抗性 (+0.49%)。' } }
+        ],
+        cols: [
+          { en: '❤️ Max HP', tc: '❤️ 最大血量', sc: '❤️ 最大血量' },
+          { en: '🦾 Armor HP', tc: '🦾 護甲血量', sc: '🦾 护甲血量' },
+          { en: '👁️ Steady Vision', tc: '👁️ 殘血視野', sc: '👁️ 残血视野' },
+          { en: '🛡️ Dmg Resist', tc: '🛡️ 傷害減免', sc: '🛡️ 伤害减免' }
+        ],
+        rows: [
+          ['Lv. 1 🏆', '+0.35%', null, null, null],
+          ['Lv. 10 🏆', '+3.50%', '+0.27%', null, null],
+          ['Lv. 25 🏆', '+8.75%', '+4.40%', '+3.85% clearer', null],
+          ['Lv. 50 🏆', '+17.50%', '+11.26%', '100% clear + red edge', '+0.49%'],
+          ['Lv. 100 🏆', '+35.00%', '+25.00%', '100% clear + red edge', '+25.00%']
+        ],
+        calcStats: [
+          { label: { en: '❤️ Max HP', tc: '❤️ 最大生命值', sc: '❤️ 最大生命值' }, base: 35, sign: '+' },
+          { label: { en: '🦾 Armor Health', tc: '🦾 護甲耐久', sc: '🦾 护甲耐久' }, base: 25, sign: '+' },
+          { label: { en: '👁️ Steady Vision', tc: '👁️ 穩定視野', sc: '👁️ 稳定视野' }, fixed: '100% Clear' },
+          { label: { en: '🛡️ Damage Resist', tc: '🛡️ 傷害減免', sc: '🛡️ 伤害减免' }, base: 25, sign: '+' }
+        ]
+      },
+      {
+        id: 'lifeline', icon: '💉', color: '#10b981',
+        name: { en: 'Lifeline', tc: 'Lifeline（戰地醫護兵）', sc: 'Lifeline（战地医护兵）', ja: 'Lifeline（ライフライン）', ko: 'Lifeline (라이프라인)', ru: 'Lifeline (Медик)', th: 'Lifeline (หน่วยแพทย์สนาม)' },
+        shortRole: { en: 'Healing, Fast Revive & Ammo', tc: '治療、極速拉人與彈藥補給', sc: '治疗、极速拉人与弹药补给', ja: '回復・高速蘇生・弾薬補給', ko: '치유, 고속 소생 & 탄약 보급', ru: 'Лечение, реанимация и патроны', th: 'ฮีลแรง ชุบไว & เติมกระสุน' },
+        desc: {
+          en: 'Medical support specialist focused on enhanced healing, ultra-fast revives, extended revive range, and squad ammo refilling.',
+          tc: '團隊生存保障的戰地醫護專家，強化治療與受治療量、最高達 +100% 救援速度、擴展救援距離並解鎖彈藥補給。',
+          sc: '团队生存保障的战地医护专家，强化治疗与受治疗量、最高达 +100% 救援速度、扩展救援距离并解锁弹药补给。',
+          ja: '回復量強化、高速蘇生、蘇生距離延長、弾薬補給に特化した衛生兵クラス。',
+          ko: '치유 효율, 초고속 소생, 소생 거리 확장 및 탄약 보급에 특화된 의무병입니다.',
+          ru: 'Полевой медик: усиленное лечение, мгновенное поднятие, увеличенная дистанция и пополнение патронов.',
+          th: 'หน่วยแพทย์สนาม เน้นฮีลแรงขึ้น ชุบเพื่อนไวขึ้นสูงสุด +100% เพิ่มระยะชุบ และเติมกระสุนได้'
+        },
+        milestones: [
+          { lv: 'LEVEL 1', name: { en: 'Healing Efficiency', tc: '治療與受療效率', sc: '治疗与受疗效率' }, desc: { en: 'Base healing given/received unlocked (+0.5%).', tc: '解鎖基礎治療與受治療加成 (+0.5%)。', sc: '解锁基础治疗与受治疗加成 (+0.5%)。' } },
+          { lv: 'LEVEL 10', name: { en: 'Revive Speed', tc: '救援速度', sc: '救援速度' }, desc: { en: 'Revive speed bonus unlocked (+5.38%).', tc: '解鎖隊友救援加速 (+5.38%)。', sc: '解锁队友救援加速 (+5.38%)。' } },
+          { lv: 'LEVEL 25', name: { en: 'Revive Range', tc: '救援距離', sc: '救援距离' }, desc: { en: 'Extended revive distance unlocked (+0.66%).', tc: '解鎖拉人互動距離延伸 (+0.66%)。', sc: '解锁拉人互动距离延伸 (+0.66%)。' } },
+          { lv: 'LEVEL 50', name: { en: 'Ammo Refill', tc: '彈藥補給', sc: '弹药补给' }, desc: { en: 'Ammo refill capability unlocked (+1.98%).', tc: '解鎖彈藥補給能力 (+1.98%)。', sc: '解锁弹药补给能力 (+1.98%)。' } }
+        ],
+        cols: [
+          { en: '➕ Healing', tc: '➕ 治療量', sc: '➕ 治疗量' },
+          { en: '⏱️ Revive Speed', tc: '⏱️ 救援速度', sc: '⏱️ 救援速度' },
+          { en: '🎯 Revive Range', tc: '🎯 救援距離', sc: '🎯 救援距离' },
+          { en: '🔋 Ammo Refill', tc: '🔋 彈藥補給', sc: '🔋 弹药补给' }
+        ],
+        rows: [
+          ['Lv. 1 🏆', '+0.5%', null, null, null],
+          ['Lv. 10 🏆', '+5.0%', '+5.38%', null, null],
+          ['Lv. 25 🏆', '+12.5%', '+17.58%', '+0.66%', null],
+          ['Lv. 50 🏆', '+25.0%', '+45.05%', '+17.11%', '+1.98%'],
+          ['Lv. 100 🏆', '+50.0%', '+100.00%', '+50.00%', '+50.00%']
+        ],
+        calcStats: [
+          { label: { en: '➕ Healing', tc: '➕ 治療效率', sc: '➕ 治疗效率' }, base: 50, sign: '+' },
+          { label: { en: '⏱️ Revive Speed', tc: '⏱️ 救援速度', sc: '⏱️ 救援速度' }, base: 100, sign: '+' },
+          { label: { en: '🎯 Revive Range', tc: '🎯 救援距離', sc: '🎯 救援距离' }, base: 50, sign: '+' },
+          { label: { en: '🔋 Ammo Refill', tc: '🔋 彈藥補給', sc: '🔋 弹药补给' }, base: 50, sign: '+' }
+        ]
+      },
+      {
+        id: 'overwatch', icon: '👁️', color: '#a855f7',
+        name: { en: 'Overwatch', tc: 'Overwatch（戰術偵察兵）', sc: 'Overwatch（战术侦察兵）', ja: 'Overwatch（オーバーウォッチ）', ko: 'Overwatch (오버워치)', ru: 'Overwatch (Наблюдатель)', th: 'Overwatch (หน่วยสอดแนม)' },
+        shortRole: { en: 'ADS, Stealth & Ballistics', tc: '開鏡、隱匿與彈道強化', sc: '开镜、隐匿与弹道强化', ja: 'ADS速度・隠密・弾速強化', ko: '조준 속도, 은신 & 탄속 강화', ru: 'Прицеливание, скрытность и баллистика', th: 'เล็งไว ลอบเร้น & กระสุนไว' },
+        desc: {
+          en: 'Tactical marksman & stealth specialist focused on faster ADS, rapid item pickup, delayed enemy reaction times (stand/crouch/prone), and boosted bullet velocity with less drop.',
+          tc: '精準戰術支援專家，大幅加快開鏡速度與拾取速度、降低敵人察覺反應速度（站／蹲／趴最高 -75%），並強化子彈初速 +50% 與降低下墜。',
+          sc: '精准战术支援专家，大幅加快开镜速度与拾取速度、降低敌人察觉反应速度（站／蹲／趴最高 -75%），并强化子弹初速 +50% 与降低下坠。',
+          ja: 'ADS速度、アイテム回収速度、敵の反応遅延（立/しゃがみ/伏せ）、弾速強化・弾道落下軽減に特化。',
+          ko: '빠른 조준(ADS), 아이템 획득 속도, 적 반응 지연 및 탄속/탄도 낙차 보정에 특화되어 있습니다.',
+          ru: 'Быстрое прицеливание, подбор лута, замедление реакции врагов и улучшенная баллистика пуль.',
+          th: 'เน้นเล็งไว เก็บของไว หน่วงเวลาการตอบสนองของศัตรู และเพิ่มความเร็วกระสุนพร้อมลดการตก'
+        },
+        milestones: [
+          { lv: 'LEVEL 1', name: { en: 'ADS Speed', tc: '開鏡速度 (ADS)', sc: '开镜速度 (ADS)' }, desc: { en: 'Base ADS speed unlocked (+0.4%).', tc: '解鎖基礎開鏡舉槍速度 (+0.4%)。', sc: '解锁基础开镜举枪速度 (+0.4%)。' } },
+          { lv: 'LEVEL 10', name: { en: 'Pick Up Speed', tc: '拾取物資速度', sc: '拾取物资速度' }, desc: { en: 'Item pickup speed unlocked (+0.55%).', tc: '解鎖戰場拾取加速 (+0.55%)。', sc: '解锁战场拾取加速 (+0.55%)。' } },
+          { lv: 'LEVEL 25', name: { en: 'Enemy Reaction', tc: '敵人反應延遲', sc: '敌人反应延迟' }, desc: { en: 'Stand / Crouch / Prone enemy reaction reduction unlocked.', tc: '解鎖站姿／蹲姿／臥姿對敵反應延遲減益。', sc: '解锁站姿／蹲姿／卧姿对敌反应延迟减益。' } },
+          { lv: 'LEVEL 50', name: { en: 'Bullet Velocity / Drop', tc: '子彈初速與下墜優化', sc: '子弹初速与下坠优化' }, desc: { en: 'Higher bullet velocity (+0.98%) and lower drop (-0.39%).', tc: '解鎖子彈初速加成與彈道下墜減少。', sc: '解锁子弹初速加成与弹道下坠减少。' } }
+        ],
+        cols: [
+          { en: '🔭 ADS Speed', tc: '🔭 開鏡速度', sc: '🔭 开镜速度' },
+          { en: '✋ Pick Up', tc: '✋ 拾取速度', sc: '✋ 拾取速度' },
+          { en: '🎯 Enemy Reaction', tc: '🎯 敵人反應 (站/蹲/趴)', sc: '🎯 敌人反应 (站/蹲/趴)' },
+          { en: '📈 Velocity / Drop', tc: '📈 初速 / 下墜', sc: '📈 初速 / 下坠' }
+        ],
+        rows: [
+          ['Lv. 1 🏆', '+0.4%', null, null, null],
+          ['Lv. 10 🏆', '+4.0%', '+0.55%', null, null],
+          ['Lv. 25 🏆', '+10.0%', '+8.79%', '-0.33% / -0.66% / -0.99%', null],
+          ['Lv. 50 🏆', '+20.0%', '+22.53%', '-8.55% / -17.11% / -25.88%', '+0.98% / -0.39%'],
+          ['Lv. 100 🏆', '+40.0%', '+50.00%', '-25% / -50% / -75%', '+50.00% / -20.00%']
+        ],
+        calcStats: [
+          { label: { en: '🔭 ADS Speed', tc: '🔭 開鏡速度', sc: '🔭 开镜速度' }, base: 40, sign: '+' },
+          { label: { en: '✋ Pick Up Speed', tc: '✋ 拾取速度', sc: '✋ 拾取速度' }, base: 50, sign: '+' },
+          { label: { en: '📈 Bullet Velocity', tc: '📈 子彈初速', sc: '📈 子弹初速' }, base: 50, sign: '+' },
+          { label: { en: '📉 Bullet Drop', tc: '📉 彈道下墜', sc: '📉 弹道下坠' }, base: 20, sign: '-' }
+        ]
+      },
+      {
+        id: 'outcast', icon: '💀', color: '#f59e0b',
+        name: { en: 'Outcast', tc: 'Outcast（拾荒游擊兵）', sc: 'Outcast（拾荒游击兵）', ja: 'Outcast（アウトキャスト）', ko: 'Outcast (아웃캐스트)', ru: 'Outcast (Изгой)', th: 'Outcast (นักเก็บกู้นอกคอก)' },
+        shortRole: { en: 'Loot, Reserve Ammo & Speed', tc: '高掉寶、備彈、移速與自回', sc: '高掉宝、备弹、移速与自回', ja: 'ドロップ率・予備弾・移動速度', ko: '드랍률, 예비탄 & 이동속도', ru: 'Лут, боезапас и скорость', th: 'ดรอปดี กระสุนเยอะ & วิ่งไว' },
+        desc: {
+          en: 'Scavenger specialist with 5 passive tracks: higher enemy drop chances (+100%), massive extra starting reserve ammo (+120%), movement speed, faster jam clearing, and natural health regeneration.',
+          tc: '擁有 5 項被動的極致單兵拾荒專家：敵人掉落率最高 +100%、全槍初始備彈最高 +120%、移動速度提升、快速排除卡彈與自然回血！',
+          sc: '拥有 5 项被动的极致单兵拾荒专家：敌人掉落率最高 +100%、全枪初始备弹最高 +120%、移动速度提升、快速排除卡弹与自然回血！',
+          ja: '5種のパッシブを持つスカベンジャー特化クラス：ドロップ率+100%、予備弾+120%、移動速度、ジャム解除、自然回復。',
+          ko: '5가지 패시브를 보유한 파밍 전문가: 적 드랍률 +100%, 예비 탄약 +120%, 이동 속도, 기능고장 해제 및 체력 재생.',
+          ru: 'Мародёр с 5 пассивками: шанс дропа +100%, запас патронов +120%, скорость, устранение клинов и реген HP.',
+          th: 'สายฟาร์มที่มีถึง 5 สกิลติดตัว: อัตราดรอป +100% กระสุนสำรอง +120% วิ่งไว แก้ปืนขัดไว และรีเจนเลือด'
+        },
+        milestones: [
+          { lv: 'LEVEL 1', name: { en: 'Enemy Drop Chance', tc: '敵人掉落機率', sc: '敌人掉落几率' }, desc: { en: 'Base enemy loot drop bonus unlocked (+1%).', tc: '解鎖擊殺敵人掉落物資機率 (+1%)。', sc: '解锁击杀敌人掉落物资几率 (+1%)。' } },
+          { lv: 'LEVEL 10', name: { en: 'Move Speed + Reserve Ammo', tc: '移動速度 ＋ 初始備彈', sc: '移动速度 ＋ 初始备弹' }, desc: { en: 'Unlocks Movement Speed (+0.11%) & Starting Reserve Ammo (+1.32%).', tc: '同時解鎖移動速度 (+0.11%) 與全槍初始備彈 (+1.32%)。', sc: '同时解锁移动速度 (+0.11%) 与全枪初始备弹 (+1.32%)。' } },
+          { lv: 'LEVEL 25', name: { en: 'Jam Clear Speed', tc: '排除卡彈速度', sc: '排除卡弹速度' }, desc: { en: 'Weapon unjamming speed unlocked (+0.68%).', tc: '解鎖卡彈快速排除加速 (+0.68%)。', sc: '解锁卡弹快速排除加速 (+0.68%)。' } },
+          { lv: 'LEVEL 50', name: { en: 'Health Regeneration', tc: '自然生命回復', sc: '自然生命回复' }, desc: { en: 'Natural health regeneration unlocked (+1.98%).', tc: '解鎖自然回血被動 (+1.98%)。', sc: '解锁自然回血被动 (+1.98%)。' } }
+        ],
+        cols: [
+          { en: '🎁 Drop Chance', tc: '🎁 掉落機率', sc: '🎁 掉落几率' },
+          { en: '🎒 Reserve Ammo', tc: '🎒 初始備彈', sc: '🎒 初始备弹' },
+          { en: '👟 Move Speed', tc: '👟 移動速度', sc: '👟 移动速度' },
+          { en: '🔧 Jam Clear', tc: '🔧 排障速度', sc: '🔧 排障速度' },
+          { en: '💖 HP Regen', tc: '💖 自然回血', sc: '💖 自然回血' }
+        ],
+        rows: [
+          ['Lv. 1 🏆', '+1%', null, null, null, null],
+          ['Lv. 10 🏆', '+10%', '+1.32%', '+0.11%', null, null],
+          ['Lv. 25 🏆', '+25%', '+21.12%', '+1.78%', '+0.68%', null],
+          ['Lv. 50 🏆', '+50%', '+54.07%', '+4.51%', '+17.11%', '+1.98%'],
+          ['Lv. 100 🏆', '+100%', '+120.00%', '+10.00%', '+50.00%', '+100.00%']
+        ],
+        calcStats: [
+          { label: { en: '🎁 Drop Chance', tc: '🎁 掉落機率', sc: '🎁 掉落几率' }, base: 100, sign: '+' },
+          { label: { en: '🎒 Reserve Ammo', tc: '🎒 初始備彈', sc: '🎒 初始备弹' }, base: 120, sign: '+' },
+          { label: { en: '👟 Move Speed', tc: '👟 移動速度', sc: '👟 移动速度' }, base: 10, sign: '+' },
+          { label: { en: '🔧 Jam Clear', tc: '🔧 排障速度', sc: '🔧 排障速度' }, base: 50, sign: '+' },
+          { label: { en: '💖 HP Regen', tc: '💖 自然回血', sc: '💖 自然回血' }, base: 100, sign: '+' }
+        ]
+      }
+    ];
+
+    function L(obj) { return (obj && (obj[currentLang] || obj.en)) || ''; }
+
+    function setLanguage(lang) {
+      currentLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+      try { localStorage.setItem('cqb_hell_lang', currentLang); } catch (e) {}
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = currentLang;
+      const t = UI[currentLang] || UI.en;
+      const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+
+      set('ui-header-sub', t.headerSub);
+      set('ui-nav-home', t.navHome);
+      set('ui-nav-armory', t.navArmory);
+      set('ui-nav-classes', t.navClasses);
+      set('ui-update-label', t.updateLabel);
+      set('ui-author-label', t.authorLabel);
+      set('ui-footer-author', t.authorLabel);
+      set('ui-official-wiki', t.officialWiki);
+      set('ui-page-title', t.pageTitle);
+      set('ui-page-desc', t.pageDesc);
+      set('ui-calc-title', t.calcTitle);
+      set('ui-calc-desc', t.calcDesc);
+      set('ui-calc-lv-lbl', t.calcLvLbl);
+
+      document.getElementById('ui-rules-strip').innerHTML = t.rules.map(r => `<div class="rule-pill">${r}</div>`).join('');
+      renderClassTabs();
+      renderActiveClass();
+      renderCalculator();
+    }
+
+    function selectClass(id) {
+      activeClassId = id;
+      renderClassTabs();
+      renderActiveClass();
+    }
+
+    function renderClassTabs() {
+      document.getElementById('class-tabs').innerHTML = CLASSES_DATA.map(c => `
+        <button type="button" class="class-tab ${c.id === activeClassId ? 'active' : ''}" style="--tab-color:${c.color};" onclick="selectClass('${c.id}')">
+          <span class="class-tab-icon">${c.icon}</span>
+          <div>
+            <div class="class-tab-name">${L(c.name)}</div>
+            <div class="class-tab-role">${L(c.shortRole)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderActiveClass() {
+      const c = CLASSES_DATA.find(x => x.id === activeClassId) || CLASSES_DATA[0];
+      const t = UI[currentLang] || UI.en;
+      document.getElementById('class-detail-panel').innerHTML = `
+        <div class="class-detail-head" style="border-left: 4px solid ${c.color};">
+          <div class="class-detail-title">
+            <span style="font-size:32px;">${c.icon}</span>
+            <div>
+              <h3 style="color:${c.color};">${L(c.name)}</h3>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:4px; max-width:820px;">${L(c.desc)}</p>
+            </div>
+          </div>
+        </div>
+        <div class="class-detail-body">
+          <div>
+            <div class="sub-heading">${t.milestonesTitle}</div>
+            <div class="milestones-grid">
+              ${c.milestones.map(m => `
+                <div class="milestone-card" style="border-top-color:${c.color};">
+                  <div class="ms-lv">${m.lv}</div>
+                  <div class="ms-name">${L(m.name)}</div>
+                  <div class="ms-desc">${L(m.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="sub-heading">${t.progTitle}</div>
+            <div class="table-wrap">
+              <table class="prog-table">
+                <thead>
+                  <tr>
+                    <th>LEVEL</th>
+                    ${c.cols.map(col => `<th>${L(col)}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${c.rows.map((r, idx) => `
+                    <tr class="${idx === c.rows.length - 1 ? 'lv100-row' : ''}">
+                      <td><strong>${r[0]}</strong></td>
+                      ${r.slice(1).map(v => v === null ? `<td class="val-locked">${t.locked}</td>` : `<td class="val-active">${v}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCalcLevel(lv) {
+      document.getElementById('calc-lv-input').value = lv;
+      renderCalculator();
+    }
+
+    function renderCalculator() {
+      const t = UI[currentLang] || UI.en;
+      const inp = document.getElementById('calc-lv-input');
+      let lv = parseInt(inp?.value || '100', 10);
+      if (isNaN(lv) || lv < 100) lv = 100;
+      const bonus = (lv - 100) * 0.01;
+      document.getElementById('calc-bonus-pill').textContent = `${t.calcBonusPrefix}+${bonus.toFixed(2)}% (Lv.${lv})`;
+
+      document.getElementById('calc-results-grid').innerHTML = CLASSES_DATA.map(c => `
+        <div class="calc-class-card" style="border-top: 3px solid ${c.color};">
+          <div class="calc-class-head">${c.icon} ${L(c.name)}</div>
+          ${c.calcStats.map(st => {
+            const valStr = st.fixed ? st.fixed : `${st.sign}${(st.base + bonus).toFixed(2)}%`;
+            return `<div class="calc-stat-row"><span>${L(st.label)}</span><strong>${valStr}</strong></div>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      let lang = 'en';
+      try {
+        const saved = localStorage.getItem('cqb_hell_lang');
+        if (SUPPORTED_LANGS.includes(saved)) lang = saved;
+      } catch (e) {}
+      setLanguage(lang);
+    });
+  </script>
+</body>
+</html>
