@@ -367,7 +367,7 @@
     <div>Better CQB HELL | Advanced Wiki — <span id="ui-footer-author">Author: </span><a href="https://www.roblox.com/users/78257680" target="_blank" rel="noopener noreferrer">NiktoBlox</a></div>
     <div>
       <a class="footer-feedback-btn" href="https://tally.so/r/Gezlbk" target="_blank" rel="noopener noreferrer">
-        <span>💬</span> <span>Comments and Suggestions</span>
+        <span>💬</span> <span id="ui-footer-feedback">Comments and Suggestions</span>
       </a>
     </div>
   </footer>
@@ -390,7 +390,8 @@
         calcTitle: "POST-100 INFINITE LEVEL CALCULATOR",
         calcDesc: "Formula: Bonus = (Your Level − 100) × 0.01% added to every Lv.100 baseline stat. Enter any level ≥ 100 below to see live stats for all 5 classes!",
         calcLvLbl: "LEVEL:",
-        calcBonusPrefix: "Post-100 Bonus: "
+        calcBonusPrefix: "Post-100 Bonus: ",
+        feedbackBtn: "Comments and Suggestions"
       },
       tc: {
         headerSub: "次世代戰術情報主入口平台", navHome: "首頁", navArmory: "武器軍械庫", navClasses: "職業",
@@ -404,7 +405,8 @@
         calcTitle: "100 級後無限成長即時計算機",
         calcDesc: "公式：額外加成 = (你的等級 − 100) × 0.01%，套用至該職業所有 Lv.100 基礎被動。輸入任意 ≥ 100 的等級即可即時換算五大職業總數值！",
         calcLvLbl: "輸入等級：",
-        calcBonusPrefix: "突破加成："
+        calcBonusPrefix: "突破加成：",
+        feedbackBtn: "意見回饋與建議"
       },
       sc: {
         headerSub: "次世代战术情报主入口平台", navHome: "首页", navArmory: "武器军械库", navClasses: "职业",
@@ -418,7 +420,8 @@
         calcTitle: "100 级后无限成长实时计算器",
         calcDesc: "公式：额外加成 = (你的等级 − 100) × 0.01%，套用至该职业所有 Lv.100 基础被动。输入任意 ≥ 100 的等级即可实时换算五大职业总数值！",
         calcLvLbl: "输入等级：",
-        calcBonusPrefix: "突破加成："
+        calcBonusPrefix: "突破加成：",
+        feedbackBtn: "意见反馈与建议"
       },
       ja: {
         headerSub: "次世代タクティカル情報ポータル", navHome: "ホーム", navArmory: "武器図鑑", navClasses: "クラス (職業)",
@@ -432,7 +435,8 @@
         calcTitle: "Lv.100 以降の無限成長計算機",
         calcDesc: "計算式：ボーナス = (レベル − 100) × 0.01%。任意のレベルを入力すると全5クラスの合計ボーナスを即時計算します。",
         calcLvLbl: "レベル：",
-        calcBonusPrefix: "追加ボーナス："
+        calcBonusPrefix: "追加ボーナス：",
+        feedbackBtn: "ご意見・ご要望"
       },
       ko: {
         headerSub: "차세대 전술 정보 메인 포털", navHome: "홈", navArmory: "무기 도감", navClasses: "클래스 (직업)",
@@ -446,7 +450,8 @@
         calcTitle: "Lv.100 이후 무한 성장 계산기",
         calcDesc: "공식: 보너스 = (레벨 − 100) × 0.01%. 100 이상의 레벨을 입력하면 5개 클래스의 실시간 최종 스탯을 계산합니다.",
         calcLvLbl: "레벨:",
-        calcBonusPrefix: "추가 보너스: "
+        calcBonusPrefix: "추가 보너스: ",
+        feedbackBtn: "의견 및 건의사항"
       },
       ru: {
         headerSub: "ТАКТИЧЕСКИЙ КОМАНДНЫЙ ПОРТАЛ", navHome: "Главная", navArmory: "Арсенал", navClasses: "Классы",
@@ -460,7 +465,8 @@
         calcTitle: "КАЛЬКУЛЯТОР УРОВНЕЙ ПОСЛЕ 100",
         calcDesc: "Формула: Бонус = (Уровень − 100) × 0.01% ко всем базовым параметрам 100 уровня.",
         calcLvLbl: "УРОВЕНЬ:",
-        calcBonusPrefix: "Бонус: "
+        calcBonusPrefix: "Бонус: ",
+        feedbackBtn: "Отзывы и предложения"
       },
       th: {
         headerSub: "ศูนย์รวมข้อมูลยุทธวิธีรุ่นใหม่", navHome: "หน้าหลัก", navArmory: "คลังอาวุธ", navClasses: "คลาส (อาชีพ)",
@@ -474,7 +480,8 @@
         calcTitle: "เครื่องคำนวณโบนัสหลังเลเวล 100",
         calcDesc: "สูตร: โบนัส = (เลเวล − 100) × 0.01% บวกเพิ่มให้ทุกค่าสเตตัสพื้นฐานของ Lv.100",
         calcLvLbl: "เลเวล:",
-        calcBonusPrefix: "โบนัสเพิ่ม: "
+        calcBonusPrefix: "โบนัสเพิ่ม: ",
+        feedbackBtn: "ความคิดเห็นและข้อเสนอแนะ"
       }
     };
 
@@ -695,6 +702,7 @@
       set('ui-update-label', t.updateLabel);
       set('ui-author-label', t.authorLabel);
       set('ui-footer-author', t.authorLabel);
+      set('ui-footer-feedback', t.feedbackBtn);
       set('ui-official-wiki', t.officialWiki);
       set('ui-page-title', t.pageTitle);
       set('ui-page-desc', t.pageDesc);
